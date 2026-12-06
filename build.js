@@ -15,7 +15,7 @@ const QUIZ_URL = 'https://www.lavertt.app/';
 // Email per le richieste sulla privacy (pagina Privacy Policy)
 const PRIVACY_EMAIL = 'privacy@lavertt.com';
 // Data dell'ultimo aggiornamento dei Termini e Condizioni
-const POLICY_DATE = '15 novembre 2026';
+const POLICY_DATE = '6 dicembre 2026';
 // Data dell'ultimo aggiornamento della Privacy e Cookie Policy (pagina unica)
 const PRIVACY_DATE = '17 novembre 2026';
 // Banner cookie: true = compare al primo accesso anche se il Pixel Meta è spento.
@@ -55,7 +55,7 @@ const PAGES = {
   'Mappatura-aziende': ['/mappatura-aziende', 'mappatura-aziende.html', 'Mappatura aziende — LAVERTT', '20 aziende adatte al tuo profilo nelle zone che scegli, con dove e come candidarti a ognuna. Consegna in 7 giorni lavorativi.'],
   'Sessione-orientamento': ['/sessione-orientamento', 'sessione-orientamento.html', 'Sessione di orientamento — LAVERTT', 'Videochiamata di 60 minuti per capire che direzione prendere, se vuoi cambiare settore o rientrare al lavoro dopo una pausa. 49€, con un piano scritto.'],
   'Privacy-policy': ['/privacy-policy', 'privacy-policy.html', 'Privacy e Cookie Policy — LAVERTT', 'Quali dati personali tratta LAVERTT, perché, per quanto tempo, quali cookie usa il sito e quali sono i tuoi diritti.'],
-  'Termini-e-condizioni': ['/termini-e-condizioni', 'termini-e-condizioni.html', 'Termini e Condizioni — LAVERTT', 'Le condizioni per acquistare i servizi LAVERTT: acquisto, pagamento, tempi di consegna, modifiche e diritto di recesso.'],
+  'Termini-e-condizioni': ['/termini-e-condizioni', 'termini-e-condizioni.html', 'Termini e Condizioni — LAVERTT', 'Le condizioni per acquistare i servizi LAVERTT: acquisto, addebito, tempi di consegna, modifiche e diritto di recesso.'],
 };
 
 const read = (p) => fs.readFileSync(path.join(SRC, p), 'utf8');
