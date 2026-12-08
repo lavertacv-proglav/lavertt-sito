@@ -47,6 +47,7 @@ const PAGES = {
   'Come-funziona': ['/come-funziona', 'come-funziona.html', 'Come funziona — LAVERTT', 'Come funziona LAVERTT: compili il questionario, ti diciamo di quali servizi hai davvero bisogno e scegli solo quelli che ti servono.'],
   'Prezzi': ['/prezzi', 'prezzi.html', 'Prezzi — LAVERTT', 'Servizi singoli da 25€ a 79€: scegli quello che ti serve e vedi subito il totale. Nessun pacchetto, nessun abbonamento.'],
   'Chi-siamo': ['/chi-siamo', 'chi-siamo.html', 'Chi siamo — LAVERTT', 'Chi c’è dietro LAVERTT: persone vere che leggono e scrivono il tuo materiale e ti seguono su WhatsApp.'],
+  'Siamo-compatibili': ['/siamo-compatibili', 'siamo-compatibili.html', 'Siamo compatibili? — LAVERTT', 'Per chi LAVERTT è la scelta giusta e per chi no: te lo diciamo subito, prima che tu perda tempo.'],
   'Creazione-CV': ['/creazione-cv', 'creazione-cv.html', 'Creazione CV — LAVERTT', 'Il tuo CV scritto o rifatto da capo da una persona, in italiano o in inglese. 49€, consegna in 5 giorni lavorativi.'],
   'Ottimizzazione-LinkedIn': ['/ottimizzazione-linkedin', 'ottimizzazione-linkedin.html', 'Ottimizzazione LinkedIn — LAVERTT', 'Ottimizzazione del profilo LinkedIn: titolo, informazioni, esperienze e competenze riscritti perché i recruiter ti trovino.'],
   'Lettera-presentazione': ['/lettera-presentazione', 'lettera-presentazione.html', 'Lettera di presentazione — LAVERTT', 'Lettera di presentazione su misura per il ruolo e l’azienda, con la versione breve per email e LinkedIn.'],
