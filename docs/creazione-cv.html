@@ -71,6 +71,8 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 @media (hover:hover) and (pointer:fine){a:hover{transform:translateY(-1px)}}
 @keyframes lv-blink{0%,49.99%{opacity:1}50%,100%{opacity:0}}
 .lv-caret{animation:lv-blink 1.06s steps(1,end) infinite}
+.lv-art>*{transition:translate .55s cubic-bezier(.22,1,.36,1),scale .55s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){.lv-art:hover>*:nth-child(1){translate:-4px 5px}.lv-art:hover>*:nth-child(2){translate:0 -8px}.lv-art:hover>*:nth-child(3){translate:7px -11px;scale:1.04}.lv-art:hover>*:nth-child(4){translate:-7px 9px;scale:1.04}.lv-art:hover>*:nth-child(n+5){translate:5px -7px;scale:1.04}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .lv-reveal{opacity:1;transform:none}a:hover{transform:none}}
 .lv-ck{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#14162B}
 .lv-ck[hidden]{display:none}
@@ -174,7 +176,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <a href="https://www.lavertt.app/" style="align-self: flex-start; margin-top: 4.5px; display: inline-flex; align-items: center; gap: 7px; min-height: 39px; padding: 0 19px; border-radius: 9px; background: #2444B0; color: #FFFFFF; font-size: 12.5px; font-weight: 600; text-decoration: none;">Inizia il tuo CV da zero <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 
-<div aria-hidden="true" style="flex: 1 1 277px; min-width: 0; position: relative; height: 335.5px; max-width: 350px;">
+<div class="lv-art" aria-hidden="true" style="flex: 1 1 277px; min-width: 0; position: relative; height: 335.5px; max-width: 350px;">
 <div style="position: absolute; left: 4%; top: 29.5px; width: 46%; height: 241px; background: #FFFFFF; border: 1.5px dashed #9095AA; border-radius: 9px; transform: rotate(-5deg); display: flex; align-items: center; justify-content: center;"><span style="font-size: 10.5px; font-weight: 600; color: #5F6275;">Foglio bianco</span></div>
 <div style="position: absolute; right: 6%; top: 14.5px; width: 54%; height: 291.5px; background: #FFFFFF; border: 1.5px solid #14162B; border-radius: 9px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 16px 40px rgba(20, 22, 43, 0.10);">
 <div style="display: flex; gap: 9px; align-items: center;"><span style="width: 29.5px; height: 29.5px; border-radius: 50%; background: #D9E0FF;"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 4.5px;"><span style="display: block; width: 72%; height: 7px; border-radius: 2.5px; background: #14162B;"></span><span style="display: block; width: 46%; height: 6px; border-radius: 2.5px; background: #C9CEDD;"></span></span></div>
