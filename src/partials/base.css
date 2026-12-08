@@ -8,7 +8,7 @@ summary svg{transition:transform .15s}
 .lv-dd{position:relative}
 .lv-dd-menu{display:none;position:absolute;top: 100%;left: -11.5px;z-index:50;min-width: 189.5px;margin: 0;padding: 6px;list-style:none;background:#FFFFFF;border:1.5px solid #14162B;border-radius: 10.5px;box-shadow:0 12px 28px rgba(20,22,43,.12)}
 .lv-dd.open .lv-dd-menu{display:block}
-@media (hover:hover) and (pointer:fine){.lv-dd:hover .lv-dd-menu{display:block}}
+@media (hover:hover) and (pointer:fine){.lv-dd:hover .lv-dd-menu{display:block}.lv-dd:hover .lv-dd-btn svg{transform:rotate(180deg)}}
 .lv-dd-menu a{display:flex;align-items:center;min-height: 32px;padding: 0 9px;border-radius: 6px;font-size: 11.5px;font-weight:500;color:#14162B;text-decoration:none}
 .lv-dd-menu a:hover,.lv-dd-menu a:focus-visible{background:#F2F4FF;color:#14162B}
 .lv-dd-menu a:focus-visible{outline-offset:-3px}
