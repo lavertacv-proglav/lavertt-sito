@@ -53,3 +53,16 @@
   inputs.forEach(function (i) { i.addEventListener('change', render); });
   render();
 })();
+(function () {
+  var chats = document.querySelectorAll('.lv-chat');
+  if (!chats.length) return;
+  chats.forEach(function (chat) {
+    Array.prototype.forEach.call(chat.children, function (m, i) { m.style.setProperty('--d', (0.25 + i * 1.15).toFixed(2) + 's'); });
+  });
+  function go(el) { el.classList.add('lv-chat-go'); }
+  if (!('IntersectionObserver' in window)) { chats.forEach(go); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { go(en.target); io.unobserve(en.target); } });
+  }, { threshold: 0.4 });
+  chats.forEach(function (c) { io.observe(c); });
+})();
