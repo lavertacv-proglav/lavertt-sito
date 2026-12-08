@@ -69,6 +69,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #contenuto:focus{outline:none}
 a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
 @media (hover:hover) and (pointer:fine){a:hover{transform:translateY(-1px)}}
+@keyframes lv-blink{0%,49.99%{opacity:1}50%,100%{opacity:0}}
+.lv-caret{animation:lv-blink 1.06s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .lv-reveal{opacity:1;transform:none}a:hover{transform:none}}
 .lv-ck{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#14162B}
 .lv-ck[hidden]{display:none}
@@ -198,7 +200,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <section style="padding: 47px 17.5px 0;">
 <div style="max-width: 860.5px; margin: 0 auto; background: #D9E0FF; border-radius: 23.5px; padding: clamp(26.5px, 5vw, 52.5px) clamp(17.5px, 5vw, 52.5px); box-sizing: border-box; display: flex; flex-direction: column; gap: 17.5px;">
 <p style="margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2444B0;">Lavorato da persone</p>
-<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(27px, 3.5vw, 51px); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; color: #14162B; max-width: 714.5px;">Ogni parola del tuo CV la scrive una persona<span aria-hidden="true" style="display: inline-block; width: 3.5px; height: 0.85em; background: #2444B0; margin-left: 6px; vertical-align: -0.06em;"></span></p>
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(27px, 3.5vw, 51px); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; color: #14162B; max-width: 714.5px;">Ogni parola del tuo CV la scrive una persona<span class="lv-caret" aria-hidden="true" style="display: inline-block; width: 3.5px; height: 0.85em; background: #2444B0; margin-left: 6px; vertical-align: -0.06em;"></span></p>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14.5px 34.5px; border-top: 1.5px solid #14162B; padding-top: 17.5px;">
 <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #14162B; max-width: 437.5px;">Dopo averti ascoltato: il tuo CV nasce dalla tua storia, raccontata a una persona.</p>
 </div>

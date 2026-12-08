@@ -69,6 +69,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #contenuto:focus{outline:none}
 a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
 @media (hover:hover) and (pointer:fine){a:hover{transform:translateY(-1px)}}
+@keyframes lv-blink{0%,49.99%{opacity:1}50%,100%{opacity:0}}
+.lv-caret{animation:lv-blink 1.06s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .lv-reveal{opacity:1;transform:none}a:hover{transform:none}}
 .lv-ck{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#14162B}
 .lv-ck[hidden]{display:none}
