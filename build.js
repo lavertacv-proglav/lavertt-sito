@@ -17,16 +17,15 @@ const PRIVACY_EMAIL = 'privacy@lavertt.com';
 // Data dell'ultimo aggiornamento dei Termini e Condizioni
 const POLICY_DATE = '6 dicembre 2026';
 // Data dell'ultimo aggiornamento della Privacy e Cookie Policy (pagina unica)
-const PRIVACY_DATE = '6 dicembre 2026';
+const PRIVACY_DATE = '14 dicembre 2026';
 // Banner cookie: true = compare al primo accesso anche se il Pixel Meta è spento.
 // false = compare solo quando il Pixel è attivo (con il Pixel attivo compare sempre).
-// Oggi è false: il sito usa solo strumenti tecnici e statistiche senza cookie, quindi il banner non serve.
 const MOSTRA_BANNER_COOKIE = false;
 // Pixel Meta: incolla qui l'ID del Pixel (solo numeri) quando attivi le pubblicità.
 // Vuoto = Pixel spento. Con l'ID il Pixel parte solo dopo "Accetta", e il banner
 // viene richiesto di nuovo a tutti (anche a chi aveva già scelto).
-// Prima di attivarlo aggiorna la sezione 10 della Privacy Policy (oggi dice "non attivo").
-const META_PIXEL_ID = '';
+// Se lo spegni o lo cambi, aggiorna anche la sezione 10 della Privacy Policy.
+const META_PIXEL_ID = '1209422278411037';
 // Versione delle scelte sui cookie: aumentala di 1 quando aggiungi o cambi uno strumento,
 // così il banner viene richiesto di nuovo a tutti.
 const COOKIE_VERSION = 1;
@@ -147,8 +146,8 @@ const COOKIE_CONFIG = 'window.LV_COOKIE = ' + JSON.stringify({
   version: String(COOKIE_VERSION) + (META_PIXEL_ID ? '-pixel' : ''),
 }) + ';' + NL;
 const SCRIPT = read('partials/site.js') + COOKIE_CONFIG + read('partials/cookie.js');
-if (META_PIXEL_ID && read('pages/Privacy-policy.html').includes('Non attivo')) {
-  console.warn('ATTENZIONE: Pixel Meta attivo ma la Privacy Policy (sezione 10) dice ancora "Non attivo". Aggiornala.');
+if (META_PIXEL_ID && read('pages/Privacy-policy.html').includes('Pixel Meta, in futuro')) {
+  console.warn('ATTENZIONE: Pixel Meta attivo ma la Privacy Policy (sezione 10) lo descrive ancora come futuro. Aggiornala.');
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });

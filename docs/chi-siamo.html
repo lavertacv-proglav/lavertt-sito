@@ -470,7 +470,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
   }, { threshold: 0.4 });
   chats.forEach(function (c) { io.observe(c); });
 })();
-window.LV_COOKIE = {"pixel":"","show":false,"version":"1"};
+window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
 // Banner cookie LAVERTT
 // - Si accende da build.js: MOSTRA_BANNER_COOKIE e/o META_PIXEL_ID.
 // - "Rifiuta tutti", la X o il tasto Esc = solo cookie tecnici. Il Pixel non viene caricato finché non accetti.
@@ -503,6 +503,8 @@ window.LV_COOKIE = {"pixel":"","show":false,"version":"1"};
     /* eslint-disable */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
+    // Niente raccolta automatica di clic e campi dei moduli: solo gli eventi scritti qui
+    window.fbq('set', 'autoConfig', false, C.pixel);
     window.fbq('init', C.pixel);
     window.fbq('track', 'PageView');
   }
