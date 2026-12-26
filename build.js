@@ -14,6 +14,8 @@ const WHATSAPP_MESSAGE = 'Ciao! Vorrei qualche informazione sui servizi LAVERTT.
 const QUIZ_URL = 'https://www.lavertt.app/';
 // Email per le richieste sulla privacy (pagina Privacy Policy)
 const PRIVACY_EMAIL = 'privacy@lavertt.com';
+// Email di contatto per i clienti (footer di ogni pagina e Termini). La casella deve esistere!
+const CONTACT_EMAIL = 'info@lavertt.com';
 // Data dell'ultimo aggiornamento dei Termini e Condizioni
 const POLICY_DATE = '6 dicembre 2026';
 // Data dell'ultimo aggiornamento della Privacy e Cookie Policy (pagina unica)
@@ -58,6 +60,18 @@ const PAGES = {
   'Servizio-scrittura-CV': ['/servizio-scrittura-cv-online', 'servizio-scrittura-cv-online.html', 'Servizio di scrittura CV online: quanto costa — LAVERTT', 'Come scegliere chi scrive il tuo CV: programmi, freelance e servizi a confronto, sei cose da controllare e i prezzi LAVERTT. CV a 49€.'],
   'Privacy-policy': ['/privacy-policy', 'privacy-policy.html', 'Privacy e Cookie Policy — LAVERTT', 'Quali dati personali tratta LAVERTT, perché, per quanto tempo, quali cookie usa il sito e quali sono i tuoi diritti.'],
   'Termini-e-condizioni': ['/termini-e-condizioni', 'termini-e-condizioni.html', 'Termini e Condizioni — LAVERTT', 'Le condizioni per acquistare i servizi LAVERTT: acquisto, addebito, tempi di consegna, modifiche e diritto di recesso.'],
+};
+
+// Servizi e prezzi per i dati strutturati di Google (schema.org). Tienili uguali ai prezzi del sito!
+// Nome file della pagina -> [nome del servizio, prezzo in euro]
+const SERVICES = {
+  'Creazione-CV': ['Creazione CV', 49],
+  'Ottimizzazione-LinkedIn': ['Ottimizzazione LinkedIn', 79],
+  'Lettera-presentazione': ['Lettera di presentazione', 25],
+  'Messaggi-recruiter': ['Messaggi per recruiter', 29],
+  'Preparazione-colloquio': ['Preparazione colloquio', 39],
+  'Sessione-orientamento': ['Sessione di orientamento', 49],
+  'Mappatura-aziende': ['Mappatura aziende', 50],
 };
 
 const read = (p) => fs.readFileSync(path.join(SRC, p), 'utf8');
@@ -114,6 +128,7 @@ function transform(html) {
   html = swap(html, 'https://recruitment-platform-sable.vercel.app/', QUIZ_URL);
 
   // Dati delle pagine Privacy e Cookie
+  html = swap(html, '{{CONTACT_EMAIL}}', CONTACT_EMAIL);
   html = swap(html, '{{PRIVACY_EMAIL}}', PRIVACY_EMAIL);
   html = swap(html, '{{PRIVACY_DATE}}', PRIVACY_DATE);
   html = swap(html, '{{POLICY_DATE}}', POLICY_DATE);
@@ -163,6 +178,37 @@ if (META_PIXEL_ID && read('pages/Privacy-policy.html').includes('Pixel Meta, in 
   console.warn('ATTENZIONE: Pixel Meta attivo ma la Privacy Policy (sezione 10) lo descrive ancora come futuro. Aggiornala.');
 }
 
+// Dati strutturati (JSON-LD): chi siamo, i servizi con il prezzo e le domande frequenti
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const PROVIDER = { '@type': 'ProfessionalService', '@id': SITE + '/#organization', name: 'LAVERTT', url: SITE + '/',
+  logo: SITE + '/favicon.svg', areaServed: { '@type': 'Country', name: 'Italia' }, email: CONTACT_EMAIL,
+  telephone: '+' + WHATSAPP_NUMBER };
+const offer = (price, url) => ({ '@type': 'Offer', price: String(price), priceCurrency: 'EUR', url });
+function structuredData(name, url, desc, html) {
+  const items = [];
+  if (name === 'Main') {
+    items.push({ ...PROVIDER, description: desc, image: OG_IMAGE || undefined,
+      makesOffer: Object.entries(SERVICES).map(([page, [service, price]]) => ({
+        ...offer(price, SITE + PAGES[page][0]), itemOffered: { '@type': 'Service', name: service } })) });
+  }
+  if (SERVICES[name]) {
+    const [service, price] = SERVICES[name];
+    items.push({ '@type': 'Service', name: service, description: desc, url: SITE + url,
+      areaServed: { '@type': 'Country', name: 'Italia' }, provider: { '@id': SITE + '/#organization', name: 'LAVERTT' },
+      offers: offer(price, SITE + url) });
+  }
+  const faq = [...html.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, q, a]) => [plain(q), plain(a)]).filter(([q, a]) => q && a);
+  if (faq.length) {
+    items.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
+  if (!items.length) return '';
+  const data = items.length === 1 ? { '@context': 'https://schema.org', ...items[0] }
+    : { '@context': 'https://schema.org', '@graph': items };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' + NL;
+}
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -188,7 +234,7 @@ for (const [name, [url, file, title, desc]] of Object.entries(PAGES)) {
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="it_IT">
 ${OG_TAGS}${url === '/' ? ORG_DATA : ''}<meta name="theme-color" content="#D9E0FF">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${structuredData(name, url, desc, body)}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>

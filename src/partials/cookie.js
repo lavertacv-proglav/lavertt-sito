@@ -2,6 +2,8 @@
 // - Si accende da build.js: MOSTRA_BANNER_COOKIE e/o META_PIXEL_ID.
 // - "Rifiuta tutti", la X o il tasto Esc = solo cookie tecnici. Il Pixel non viene caricato finché non accetti.
 // - La scelta vale 6 mesi; cambiando COOKIE_VERSION in build.js il banner viene richiesto di nuovo a tutti.
+// - Prima visita: barra compatta in basso (Rifiuta / Accetta della stessa evidenza + Personalizza),
+//   che non blocca la pagina. Da «Preferenze cookie» nel footer si apre la versione completa.
 // - Anteprima senza effetti: aggiungi ?cookie-preview all'indirizzo (es. lavertt.com/?cookie-preview).
 (function () {
   var C = window.LV_COOKIE || {};
@@ -48,7 +50,7 @@
   var X_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
   var POLICY = '<a href="/privacy-policy#cookies">Privacy e Cookie Policy</a>';
   var PIXEL_TEXT = C.pixel
-    ? 'Con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
+    ? 'Solo con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
     : 'Con il tuo consenso potremo usare il <strong>Pixel Meta</strong>, che misura i risultati delle nostre pubblicità su Instagram e Facebook. Oggi non è attivo: quando lo attiveremo ti chiederemo di nuovo di scegliere.';
   var PIXEL_NOTE = C.pixel ? '' : ' Oggi non è attivo.';
 
@@ -62,7 +64,7 @@
       (preview ? '<p class="lv-ck-preview">Anteprima: le scelte non vengono salvate</p>' : '') +
       '<h2 id="lv-ck-title">Le tue preferenze cookie</h2>' +
       '<p id="lv-ck-desc">Usiamo strumenti tecnici necessari. ' + PIXEL_TEXT +
-        ' Puoi rifiutare o scegliere e cambiare idea quando vuoi dal link «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
+        ' Puoi cambiare idea quando vuoi da «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
       '<div class="lv-ck-opts">' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check lv-ck-check-fixed"><input type="checkbox" checked disabled>' +
@@ -77,9 +79,9 @@
       '</div>' +
       '<div class="lv-ck-actions">' +
         '<button type="button" class="lv-ck-btn" data-ck="reject">Rifiuta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Personalizza</button>' +
         '<button type="button" class="lv-ck-btn" data-ck="accept">Accetta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-btn lv-ck-btn-save" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-more" data-ck="custom" aria-expanded="false">Personalizza</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
@@ -96,13 +98,20 @@
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
 
+  // Versione compatta (prima visita): niente sfondo scuro, la pagina resta usabile
+  function setCompact(on) {
+    root.classList.toggle('lv-ck-compact', on);
+    box.setAttribute('aria-modal', on ? 'false' : 'true');
+    document.documentElement.classList.toggle('lv-ck-lock', !on);
+  }
+
   function open(withDetails) {
     lastFocus = document.activeElement;
     var s = stored();
     toggle.checked = !!(s && s.marketing);
     showDetails(!!withDetails);
     root.hidden = false;
-    document.documentElement.classList.add('lv-ck-lock');
+    setCompact(!withDetails);
     box.scrollTop = 0;
     box.focus();
   }
@@ -131,13 +140,16 @@
     var act = btn.getAttribute('data-ck');
     if (act === 'accept') { toggle.checked = true; decide(true); }
     else if (act === 'reject') { toggle.checked = false; decide(false); }
-    else if (act === 'custom') showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
+    else if (act === 'custom') {
+      if (root.classList.contains('lv-ck-compact')) { setCompact(false); showDetails(true); }
+      else showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
+    }
     else if (act === 'save') decide(toggle.checked);
   });
 
   root.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); decide(false); return; }
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || root.classList.contains('lv-ck-compact')) return;
     var items = Array.prototype.filter.call(
       box.querySelectorAll('button, a[href], input:not([disabled])'),
       function (el) { return el.offsetParent !== null; }

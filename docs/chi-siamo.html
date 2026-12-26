@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="LAVERTT: scegli solo i servizi che ti servono davvero, CV a 49€">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#D9E0FF">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Siete un'agenzia per il lavoro?","acceptedAnswer":{"@type":"Answer","text":"No. Non selezioniamo candidati per le aziende e non ti proponiamo offerte di lavoro. Ti aiutiamo a presentarti meglio: → CV, profilo LinkedIn, lettera e messaggi per i recruiter → preparazione al colloquio → le aziende a cui candidarti, con la Mappatura aziende Le candidature restano tue: scegli tu dove e a chi inviarle."}},{"@type":"Question","name":"Trovate voi il lavoro al posto mio?","acceptedAnswer":{"@type":"Answer","text":"No, e diffida di chi te lo promette. Rendiamo più forte la tua candidatura, tu la porti avanti: → noi: CV, profilo e messaggi pronti da usare → tu: invii le candidature, alle aziende che scegli tu o che trovi con la Mappatura aziende Più la candidatura è chiara, più è facile ricevere risposte."}},{"@type":"Question","name":"Come si inizia?","acceptedAnswer":{"@type":"Answer","text":"Compili il questionario: entro 1 giorno lavorativo ti scriviamo su WhatsApp quali servizi ti servono davvero, con il link per sceglierli. Compilarlo non ti obbliga a nulla."}},{"@type":"Question","name":"Quanto costa in tutto?","acceptedAnswer":{"@type":"Answer","text":"Dipende solo da cosa scegli: ogni servizio ha il suo prezzo, da 25€ a 79€. Puoi prendere un singolo servizio o combinarne più di uno dal carrello, dove vedi sempre il totale prima di confermare."}},{"@type":"Question","name":"Quali metodi accettate?","acceptedAnswer":{"@type":"Answer","text":"Carta, PayPal, bonifico o Satispay. Se preferisci a rate, chiedicelo su WhatsApp. Con il bonifico, il lavoro parte quando lo riceviamo."}},{"@type":"Question","name":"E se consegnate in ritardo?","acceptedAnswer":{"@type":"Answer","text":"Ti rimborsiamo tutto. I tempi di ogni servizio sono scritti nel listino e partono da quando l'ordine è confermato e abbiamo tutto il materiale che serve."}},{"@type":"Question","name":"Lavorate in tutta Italia?","acceptedAnswer":{"@type":"Answer","text":"Sì: il servizio è interamente online, tra questionario, WhatsApp e videochiamate. Non devi spostarti e puoi seguire il percorso dagli orari che ti sono comodi."}},{"@type":"Question","name":"Perché tutto passa da WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Perché è il canale che le persone usano davvero: risposte veloci, nessuna app da scaricare, nessuna password da ricordare. Le prime risposte sono automatiche; quando ti serve una persona, ti risponde entro 1 giorno lavorativo. Se preferisci l'email, basta segnalarcelo."}}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -118,6 +119,16 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 .lv-ck-btn:hover{background:#F2F4FF}
 .lv-ck-btn[aria-expanded="true"]{background:#F2F4FF}
 .lv-ck-btn:focus-visible,.lv-ck-x:focus-visible,.lv-ck-check input:focus-visible,.lv-ck-open:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
+.lv-ck-more{grid-column:1/-1;justify-self:center;min-height:44px;padding:0 12px;border:none;background:none;color:#2444B0;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lv-ck-more:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
+.lv-ck-compact{pointer-events:none;align-items:flex-end!important}
+.lv-ck-compact .lv-ck-box{pointer-events:auto;padding:16px 16px 10px;border-radius:18px}
+.lv-ck-compact .lv-ck-backdrop,.lv-ck-compact .lv-ck-opts,.lv-ck-compact .lv-ck-btn-save{display:none}
+.lv-ck-compact .lv-ck-box h2{font-size:16.5px;margin-bottom:6px}
+.lv-ck-compact .lv-ck-box p{font-size:13px;line-height:1.5}
+.lv-ck-compact .lv-ck-actions{margin-top:12px}
+.lv-ck-compact .lv-ck-btn{min-height:46px}
+.lv-ck-compact .lv-ck-x{top:6px;right:6px}
 .lv-ck-open{padding:0;border:none;background:none;font:inherit;font-size:inherit;color:#5F6275;cursor:pointer}
 .lv-ck-open[hidden]{display:none}
 .lv-ck-open:hover{color:#2444B0}
@@ -250,7 +261,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14.5px;">
 <li style="flex: 1 1 291.5px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5F0; border-radius: 14.5px; padding: 20.5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;"><span style="width: 26.5px; height: 26.5px; border-radius: 50%; background: #2444B0; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">1</span><h3 style="margin: 2.5px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;">Prima capiamo, poi proponiamo</h3><p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: #3D4054;">Ogni percorso inizia dal questionario sulla tua situazione. Ti diciamo di cosa hai davvero bisogno — anche quando la risposta è “ti serve un solo servizio, non tre”.</p></li>
 <li style="flex: 1 1 291.5px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5F0; border-radius: 14.5px; padding: 20.5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;"><span style="width: 26.5px; height: 26.5px; border-radius: 50%; background: #2444B0; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">2</span><h3 style="margin: 2.5px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;">Al tuo fianco, dall'inizio alla fine</h3><p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: #3D4054;">Il tuo materiale viene letto con attenzione e scritto per te, mai con testi uguali per tutti.</p></li>
-<li style="flex: 1 1 291.5px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5F0; border-radius: 14.5px; padding: 20.5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;"><span style="width: 26.5px; height: 26.5px; border-radius: 50%; background: #2444B0; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">3</span><h3 style="margin: 2.5px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;">Tutto su WhatsApp</h3><p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: #3D4054;">Usi il canale di ogni giorno. Le prime risposte sono automatiche; quando ti serve una persona, ti risponde entro 2 giorni lavorativi. Niente ticket, niente call center.</p></li>
+<li style="flex: 1 1 291.5px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5F0; border-radius: 14.5px; padding: 20.5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;"><span style="width: 26.5px; height: 26.5px; border-radius: 50%; background: #2444B0; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">3</span><h3 style="margin: 2.5px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;">Tutto su WhatsApp</h3><p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: #3D4054;">Usi il canale di ogni giorno. Le prime risposte sono automatiche; quando ti serve una persona, ti risponde entro 1 giorno lavorativo. Niente ticket, niente call center.</p></li>
 <li style="flex: 1 1 291.5px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E5F0; border-radius: 14.5px; padding: 20.5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px;"><span style="width: 26.5px; height: 26.5px; border-radius: 50%; background: #2444B0; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;">4</span><h3 style="margin: 2.5px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;">Tempi e prezzi dichiarati</h3><p style="margin: 0; font-size: 11.5px; line-height: 1.6; color: #3D4054;">CV in 5 giorni lavorativi, LinkedIn in 7. Prezzi scritti sul sito, senza costi nascosti: confermi su WhatsApp solo i servizi che hai scelto. Se consegniamo in ritardo, ti rimborsiamo tutto.</p></li>
 </ol>
 </div>
@@ -327,12 +338,12 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <div style="border-top: 1px solid #D5D9E6;">
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Siete un'agenzia per il lavoro?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><div style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #5F6275; font-style: italic; display: flex; flex-direction: column; gap: 7px;"><p style="margin: 0;">No. Non selezioniamo candidati per le aziende e non ti proponiamo offerte di lavoro. Ti aiutiamo a presentarti meglio:</p><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4.5px;"><li style="display: flex; gap: 7px;"><span aria-hidden="true" style="flex: 0 0 auto; color: #2444B0; font-weight: 700;">→</span><span>CV, profilo LinkedIn, lettera e messaggi per i recruiter</span></li><li style="display: flex; gap: 7px;"><span aria-hidden="true" style="flex: 0 0 auto; color: #2444B0; font-weight: 700;">→</span><span>preparazione al colloquio</span></li><li style="display: flex; gap: 7px;"><span aria-hidden="true" style="flex: 0 0 auto; color: #2444B0; font-weight: 700;">→</span><span>le aziende a cui candidarti, con la Mappatura aziende</span></li></ul><p style="margin: 0;">Le candidature restano tue: scegli tu dove e a chi inviarle.</p></div></details>
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Trovate voi il lavoro al posto mio?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><div style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #5F6275; font-style: italic; display: flex; flex-direction: column; gap: 7px;"><p style="margin: 0;">No, e diffida di chi te lo promette. Rendiamo più forte la tua candidatura, tu la porti avanti:</p><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4.5px;"><li style="display: flex; gap: 7px;"><span aria-hidden="true" style="flex: 0 0 auto; color: #2444B0; font-weight: 700;">→</span><span>noi: CV, profilo e messaggi pronti da usare</span></li><li style="display: flex; gap: 7px;"><span aria-hidden="true" style="flex: 0 0 auto; color: #2444B0; font-weight: 700;">→</span><span>tu: invii le candidature, alle aziende che scegli tu o che trovi con la Mappatura aziende</span></li></ul><p style="margin: 0;">Più la candidatura è chiara, più è facile ricevere risposte.</p></div></details>
-<details open="" style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Come si inizia?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Compili il questionario: entro 2 giorni lavorativi ti scriviamo su WhatsApp quali servizi ti servono davvero, con il link per sceglierli. Compilarlo non ti obbliga a nulla.</p></details>
+<details open="" style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Come si inizia?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Compili il questionario: entro 1 giorno lavorativo ti scriviamo su WhatsApp quali servizi ti servono davvero, con il link per sceglierli. Compilarlo non ti obbliga a nulla.</p></details>
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Quanto costa in tutto?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Dipende solo da cosa scegli: ogni servizio ha il suo prezzo, da 25€ a 79€. Puoi prendere un singolo servizio o combinarne più di uno dal carrello, dove vedi sempre il totale prima di confermare.</p></details>
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Quali metodi accettate?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Carta, PayPal, bonifico o Satispay. Se preferisci a rate, chiedicelo su WhatsApp. Con il bonifico, il lavoro parte quando lo riceviamo.</p></details>
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">E se consegnate in ritardo?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Ti rimborsiamo tutto. I tempi di ogni servizio sono scritti nel listino e partono da quando l'ordine è confermato e abbiamo tutto il materiale che serve.</p></details>
 <details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Lavorate in tutta Italia?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Sì: il servizio è interamente online, tra questionario, WhatsApp e videochiamate. Non devi spostarti e puoi seguire il percorso dagli orari che ti sono comodi.</p></details>
-<details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Perché tutto passa da WhatsApp?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Perché è il canale che le persone usano davvero: risposte veloci, nessuna app da scaricare, nessuna password da ricordare. Le prime risposte sono automatiche; quando ti serve una persona, ti risponde entro 2 giorni lavorativi. Se preferisci l'email, basta segnalarcelo.</p></details>
+<details style="border-bottom: 1px solid #D5D9E6;"><summary style="display: flex; align-items: center; justify-content: space-between; gap: 11.5px; padding: 16px 2.5px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 600; color: #14162B;">Perché tutto passa da WhatsApp?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2444B0" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 14.5px;"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0; padding: 0 2.5px 16px; font-size: 12.5px; line-height: 1.6; color: #3D4054;">Perché è il canale che le persone usano davvero: risposte veloci, nessuna app da scaricare, nessuna password da ricordare. Le prime risposte sono automatiche; quando ti serve una persona, ti risponde entro 1 giorno lavorativo. Se preferisci l'email, basta segnalarcelo.</p></details>
 </div>
 </div>
 </section>
@@ -340,7 +351,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <section style="background: #D9E0FF; border-radius: 34.5px 34.5px 0 0; padding: 64px 17.5px;">
 <div style="max-width: 554px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center;">
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 2.7vw, 36px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; color: #14162B;">Iniziamo da dove sei ora</h2>
-<p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #14162B;">Compila il questionario: entro 2 giorni lavorativi ti diciamo su WhatsApp, con onestà, di cosa hai bisogno.</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #14162B;">Compila il questionario: entro 1 giorno lavorativo ti diciamo su WhatsApp, con onestà, di cosa hai bisogno.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 6px;">
 <a href="https://www.lavertt.app/" style="display: inline-flex; align-items: center; gap: 7px; min-height: 39px; padding: 0 19px; border-radius: 9px; background: #2444B0; color: #FFFFFF; font-size: 12.5px; font-weight: 600; text-decoration: none;">Inizia il questionario <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 
@@ -392,6 +403,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 <li><a href="/mando-cv-nessuno-risponde" style="font-size: 11.5px; color: #3D4054; text-decoration: none;">Nessuno risponde al CV?</a></li>
 <li><a href="/servizio-scrittura-cv-online" style="font-size: 11.5px; color: #3D4054; text-decoration: none;">Scegliere chi scrive il CV</a></li>
 <li><a href="https://wa.me/393780950535?text=Ciao!%20Vorrei%20qualche%20informazione%20sui%20servizi%20LAVERTT." style="font-size: 11.5px; color: #3D4054; text-decoration: none;">Scrivici su WhatsApp</a></li>
+<li><a href="mailto:info@lavertt.com" style="font-size: 11.5px; color: #3D4054; text-decoration: none;">info@lavertt.com</a></li>
 </ul>
 </div>
 </div>
@@ -482,6 +494,8 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
 // - Si accende da build.js: MOSTRA_BANNER_COOKIE e/o META_PIXEL_ID.
 // - "Rifiuta tutti", la X o il tasto Esc = solo cookie tecnici. Il Pixel non viene caricato finché non accetti.
 // - La scelta vale 6 mesi; cambiando COOKIE_VERSION in build.js il banner viene richiesto di nuovo a tutti.
+// - Prima visita: barra compatta in basso (Rifiuta / Accetta della stessa evidenza + Personalizza),
+//   che non blocca la pagina. Da «Preferenze cookie» nel footer si apre la versione completa.
 // - Anteprima senza effetti: aggiungi ?cookie-preview all'indirizzo (es. lavertt.com/?cookie-preview).
 (function () {
   var C = window.LV_COOKIE || {};
@@ -528,7 +542,7 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
   var X_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
   var POLICY = '<a href="/privacy-policy#cookies">Privacy e Cookie Policy</a>';
   var PIXEL_TEXT = C.pixel
-    ? 'Con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
+    ? 'Solo con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
     : 'Con il tuo consenso potremo usare il <strong>Pixel Meta</strong>, che misura i risultati delle nostre pubblicità su Instagram e Facebook. Oggi non è attivo: quando lo attiveremo ti chiederemo di nuovo di scegliere.';
   var PIXEL_NOTE = C.pixel ? '' : ' Oggi non è attivo.';
 
@@ -542,7 +556,7 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
       (preview ? '<p class="lv-ck-preview">Anteprima: le scelte non vengono salvate</p>' : '') +
       '<h2 id="lv-ck-title">Le tue preferenze cookie</h2>' +
       '<p id="lv-ck-desc">Usiamo strumenti tecnici necessari. ' + PIXEL_TEXT +
-        ' Puoi rifiutare o scegliere e cambiare idea quando vuoi dal link «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
+        ' Puoi cambiare idea quando vuoi da «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
       '<div class="lv-ck-opts">' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check lv-ck-check-fixed"><input type="checkbox" checked disabled>' +
@@ -557,9 +571,9 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
       '</div>' +
       '<div class="lv-ck-actions">' +
         '<button type="button" class="lv-ck-btn" data-ck="reject">Rifiuta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Personalizza</button>' +
         '<button type="button" class="lv-ck-btn" data-ck="accept">Accetta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-btn lv-ck-btn-save" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-more" data-ck="custom" aria-expanded="false">Personalizza</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
@@ -576,13 +590,20 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
 
+  // Versione compatta (prima visita): niente sfondo scuro, la pagina resta usabile
+  function setCompact(on) {
+    root.classList.toggle('lv-ck-compact', on);
+    box.setAttribute('aria-modal', on ? 'false' : 'true');
+    document.documentElement.classList.toggle('lv-ck-lock', !on);
+  }
+
   function open(withDetails) {
     lastFocus = document.activeElement;
     var s = stored();
     toggle.checked = !!(s && s.marketing);
     showDetails(!!withDetails);
     root.hidden = false;
-    document.documentElement.classList.add('lv-ck-lock');
+    setCompact(!withDetails);
     box.scrollTop = 0;
     box.focus();
   }
@@ -611,13 +632,16 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
     var act = btn.getAttribute('data-ck');
     if (act === 'accept') { toggle.checked = true; decide(true); }
     else if (act === 'reject') { toggle.checked = false; decide(false); }
-    else if (act === 'custom') showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
+    else if (act === 'custom') {
+      if (root.classList.contains('lv-ck-compact')) { setCompact(false); showDetails(true); }
+      else showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
+    }
     else if (act === 'save') decide(toggle.checked);
   });
 
   root.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); decide(false); return; }
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || root.classList.contains('lv-ck-compact')) return;
     var items = Array.prototype.filter.call(
       box.querySelectorAll('button, a[href], input:not([disabled])'),
       function (el) { return el.offsetParent !== null; }
