@@ -42,18 +42,18 @@ const NL = String.fromCharCode(10);
 
 // Nome file del canvas -> [percorso pubblico, file in uscita, titolo, descrizione]
 const PAGES = {
-  'Main': ['/', 'index.html', 'LAVERTT — Inizia il tuo percorso verso il lavoro', 'CV, LinkedIn, lettere e colloqui: prima capiamo di cosa hai bisogno, poi ti proponiamo solo quello. CV a 49€, tutto online.'],
-  'Come-funziona': ['/come-funziona', 'come-funziona.html', 'Come funziona — LAVERTT', 'Come funziona LAVERTT: compili il questionario, ti diciamo di quali servizi hai davvero bisogno e scegli solo quelli che ti servono.'],
-  'Prezzi': ['/prezzi', 'prezzi.html', 'Prezzi — LAVERTT', 'Servizi singoli da 25€ a 79€: scegli quello che ti serve e vedi subito il totale. Nessun pacchetto, nessun abbonamento.'],
-  'Chi-siamo': ['/chi-siamo', 'chi-siamo.html', 'Chi siamo — LAVERTT', 'Chi c’è dietro LAVERTT: persone vere che leggono e scrivono il tuo materiale e ti seguono su WhatsApp.'],
+  'Main': ['/', 'index.html', 'LAVERTT — CV, LinkedIn e colloqui per trovare lavoro', 'CV, LinkedIn, lettere e colloqui: prima capiamo di cosa hai bisogno, poi ti proponiamo solo quello. CV a 49€, tutto online.'],
+  'Come-funziona': ['/come-funziona', 'come-funziona.html', 'Come funziona il supporto per trovare lavoro — LAVERTT', 'Come funziona LAVERTT: compili il questionario, ti diciamo di quali servizi hai davvero bisogno e scegli solo quelli che ti servono.'],
+  'Prezzi': ['/prezzi', 'prezzi.html', 'Prezzi: CV, lettera, LinkedIn e colloquio — LAVERTT', 'Servizi singoli da 25€ a 79€: scegli quello che ti serve e vedi subito il totale. Nessun pacchetto, nessun abbonamento.'],
+  'Chi-siamo': ['/chi-siamo', 'chi-siamo.html', 'Chi siamo: supporto alla ricerca del lavoro — LAVERTT', 'LAVERTT è un servizio online di supporto alla ricerca del lavoro: CV, LinkedIn, lettere e colloqui, seguito su WhatsApp in tutta Italia.'],
   'Siamo-compatibili': ['/siamo-compatibili', 'siamo-compatibili.html', 'Siamo compatibili? — LAVERTT', 'Per chi LAVERTT è la scelta giusta e per chi no: te lo diciamo subito, prima che tu perda tempo.'],
-  'Creazione-CV': ['/creazione-cv', 'creazione-cv.html', 'Creazione CV — LAVERTT', 'Il tuo CV scritto o rifatto da capo da una persona, in italiano o in inglese. 49€, consegna in 5 giorni lavorativi.'],
-  'Ottimizzazione-LinkedIn': ['/ottimizzazione-linkedin', 'ottimizzazione-linkedin.html', 'Ottimizzazione LinkedIn — LAVERTT', 'Ottimizzazione del profilo LinkedIn: titolo, informazioni, esperienze e competenze riscritti perché i recruiter ti trovino.'],
-  'Lettera-presentazione': ['/lettera-presentazione', 'lettera-presentazione.html', 'Lettera di presentazione — LAVERTT', 'Lettera di presentazione su misura per il ruolo e l’azienda, con la versione breve per email e LinkedIn.'],
-  'Messaggi-recruiter': ['/messaggi-recruiter', 'messaggi-recruiter.html', 'Messaggi per recruiter — LAVERTT', 'Messaggi scritti sul tuo profilo per contattare direttamente chi seleziona, con la strategia per usarli.'],
-  'Preparazione-colloquio': ['/preparazione-colloquio', 'preparazione-colloquio.html', 'Preparazione colloquio — LAVERTT', 'Simulazione di colloquio in videochiamata con feedback su risposte, tono e linguaggio del corpo.'],
-  'Mappatura-aziende': ['/mappatura-aziende', 'mappatura-aziende.html', 'Mappatura aziende — LAVERTT', '20 aziende adatte al tuo profilo nelle zone che scegli, con dove e come candidarti a ognuna. Consegna in 7 giorni lavorativi.'],
-  'Sessione-orientamento': ['/sessione-orientamento', 'sessione-orientamento.html', 'Sessione di orientamento — LAVERTT', 'Videochiamata di 60 minuti per capire che direzione prendere, se vuoi cambiare settore o rientrare al lavoro dopo una pausa. 49€, con un piano scritto.'],
+  'Creazione-CV': ['/creazione-cv', 'creazione-cv.html', 'Creazione CV: curriculum scritto per te, 49€ — LAVERTT', 'Il tuo curriculum scritto o rifatto da capo, in italiano o in inglese, anche se parti da zero. 49€, consegna in 5 giorni lavorativi.'],
+  'Ottimizzazione-LinkedIn': ['/ottimizzazione-linkedin', 'ottimizzazione-linkedin.html', 'Ottimizzazione del profilo LinkedIn — LAVERTT', 'Ottimizzazione del profilo LinkedIn: titolo, informazioni, esperienze e competenze riscritti perché i recruiter ti trovino.'],
+  'Lettera-presentazione': ['/lettera-presentazione', 'lettera-presentazione.html', 'Lettera di presentazione su misura, 25€ — LAVERTT', 'Lettera di presentazione su misura per il ruolo e l’azienda, con la versione breve per email e LinkedIn.'],
+  'Messaggi-recruiter': ['/messaggi-recruiter', 'messaggi-recruiter.html', 'Messaggi per contattare i recruiter — LAVERTT', 'Messaggi scritti sul tuo profilo per contattare direttamente chi seleziona, con la strategia per usarli.'],
+  'Preparazione-colloquio': ['/preparazione-colloquio', 'preparazione-colloquio.html', 'Preparazione al colloquio di lavoro — LAVERTT', 'Simulazione di colloquio in videochiamata con feedback su risposte, tono e linguaggio del corpo.'],
+  'Mappatura-aziende': ['/mappatura-aziende', 'mappatura-aziende.html', 'A quali aziende candidarsi: mappatura aziende — LAVERTT', '20 aziende adatte al tuo profilo nelle zone che scegli, con dove e come candidarti a ognuna. Consegna in 7 giorni lavorativi.'],
+  'Sessione-orientamento': ['/sessione-orientamento', 'sessione-orientamento.html', 'Orientamento al lavoro in videochiamata — LAVERTT', 'Videochiamata di 60 minuti per capire che direzione prendere, se vuoi cambiare settore o rientrare al lavoro dopo una pausa. 49€, con un piano scritto.'],
   'Privacy-policy': ['/privacy-policy', 'privacy-policy.html', 'Privacy e Cookie Policy — LAVERTT', 'Quali dati personali tratta LAVERTT, perché, per quanto tempo, quali cookie usa il sito e quali sono i tuoi diritti.'],
   'Termini-e-condizioni': ['/termini-e-condizioni', 'termini-e-condizioni.html', 'Termini e Condizioni — LAVERTT', 'Le condizioni per acquistare i servizi LAVERTT: acquisto, addebito, tempi di consegna, modifiche e diritto di recesso.'],
 };
@@ -139,6 +139,17 @@ const OG_TAGS = OG_IMAGE ? `<meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:alt" content="LAVERTT: scegli solo i servizi che ti servono davvero, CV a 49€">
 <meta name="twitter:card" content="summary_large_image">
 ` : '';
+// Dati per Google: dicono che LAVERTT è un'attività, con logo e profili social (solo nella home)
+const ORG_DATA = '<script type="application/ld+json">' + JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': SITE + '/#organization', name: 'LAVERTT', url: SITE + '/',
+      ...(LOGO_FILE ? { logo: SITE + '/' + LOGO_FILE } : {}),
+      description: 'Servizio online di supporto alla ricerca del lavoro: CV, LinkedIn, lettera di presentazione e preparazione al colloquio.',
+      sameAs: ['https://www.linkedin.com/company/lavertt', 'https://www.instagram.com/lavertt_net/', 'https://www.facebook.com/profile.php?id=61597253375382'] },
+    { '@type': 'WebSite', '@id': SITE + '/#website', name: 'LAVERTT', url: SITE + '/', inLanguage: 'it-IT', publisher: { '@id': SITE + '/#organization' } },
+  ],
+}) + '</script>' + NL;
 const BASE_CSS = read('partials/base.css');
 const COOKIE_CONFIG = 'window.LV_COOKIE = ' + JSON.stringify({
   pixel: META_PIXEL_ID,
@@ -174,7 +185,7 @@ for (const [name, [url, file, title, desc]] of Object.entries(PAGES)) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="it_IT">
-${OG_TAGS}<meta name="theme-color" content="#D9E0FF">
+${OG_TAGS}${url === '/' ? ORG_DATA : ''}<meta name="theme-color" content="#D9E0FF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
