@@ -94,6 +94,16 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 .lv-ck-btn:hover{background:#F2F4FF}
 .lv-ck-btn[aria-expanded="true"]{background:#F2F4FF}
 .lv-ck-btn:focus-visible,.lv-ck-x:focus-visible,.lv-ck-check input:focus-visible,.lv-ck-open:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
+.lv-ck-more{grid-column:1/-1;justify-self:center;min-height:44px;padding:0 12px;border:none;background:none;color:#2444B0;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lv-ck-more:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
+.lv-ck-compact{pointer-events:none;align-items:flex-end!important}
+.lv-ck-compact .lv-ck-box{pointer-events:auto;padding:16px 16px 10px;border-radius:18px}
+.lv-ck-compact .lv-ck-backdrop,.lv-ck-compact .lv-ck-opts,.lv-ck-compact .lv-ck-btn-save{display:none}
+.lv-ck-compact .lv-ck-box h2{font-size:16.5px;margin-bottom:6px}
+.lv-ck-compact .lv-ck-box p{font-size:13px;line-height:1.5}
+.lv-ck-compact .lv-ck-actions{margin-top:12px}
+.lv-ck-compact .lv-ck-btn{min-height:46px}
+.lv-ck-compact .lv-ck-x{top:6px;right:6px}
 .lv-ck-open{padding:0;border:none;background:none;font:inherit;font-size:inherit;color:#5F6275;cursor:pointer}
 .lv-ck-open[hidden]{display:none}
 .lv-ck-open:hover{color:#2444B0}
