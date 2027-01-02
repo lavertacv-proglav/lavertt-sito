@@ -59,7 +59,7 @@
       '<div id="lv-ck-desc">' +
         '<p>Come specificato nella <a href="/privacy-policy#cookies">cookie policy</a> utilizziamo cookie o tecnologie simili per finalità tecniche e, con il tuo consenso, anche per le finalità di <strong>misurazione e marketing</strong>. Inoltre, a fronte del tuo consenso, Meta può utilizzare le medesime tecnologie per <strong>misurare le nostre pubblicità</strong> su Instagram e Facebook.' + PIXEL_NOTE + '</p>' +
         '<p>Puoi liberamente prestare, rifiutare o revocare il tuo consenso, in qualsiasi momento, accedendo al pannello delle preferenze.</p>' +
-        '<p>Usa il pulsante "Accetta" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
+        '<p>Usa il pulsante "Accetta tutti i cookie" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
       '</div>' +
       '<div class="lv-ck-opts" hidden>' +
         '<div class="lv-ck-opt">' +
@@ -74,8 +74,11 @@
         '</div>' +
       '</div>' +
       '<div class="lv-ck-actions">' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Scopri di più e personalizza</button>' +
-        '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta</button>' +
+        '<button type="button" class="lv-ck-settings" data-ck="custom" aria-expanded="false">Impostazioni cookie</button>' +
+        '<div class="lv-ck-main">' +
+          '<button type="button" class="lv-ck-btn" data-ck="reject">Consenti solo i cookie tecnici</button>' +
+          '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta tutti i cookie</button>' +
+        '</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
@@ -86,11 +89,11 @@
   var toggle = root.querySelector('#lv-ck-marketing');
   var lastFocus = null;
 
-  // "Scopri di più e personalizza" apre le categorie; poi lo stesso pulsante salva la scelta
+  // "Impostazioni cookie" apre le categorie; poi lo stesso pulsante salva la scelta
   function showDetails(on) {
     opts.hidden = !on;
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    customBtn.textContent = on ? 'Salva preferenze' : 'Scopri di più e personalizza';
+    customBtn.textContent = on ? 'Salva preferenze' : 'Impostazioni cookie';
   }
 
   function open(withDetails) {

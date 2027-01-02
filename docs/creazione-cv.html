@@ -110,13 +110,16 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 .lv-ck-always{margin-left:auto;font-size:12.5px;font-weight:600;color:#1C7A43;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.lv-ck-check:not(.lv-ck-check-fixed):hover input:not(:checked){border-color:#2444B0}}
 .lv-ck-box .lv-ck-detail{margin:-2px 0 8px 36px;font-size:13px;line-height:1.55;color:#5F6275}
-.lv-ck-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
-@media (max-width:480px){.lv-ck-btn{flex:1 1 100%}}
-.lv-ck-btn{min-height:44px;padding:8px 36px;border:none;border-radius:999px;background:#F1F1F3;color:#14162B;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
-.lv-ck-btn:hover{background:#E4E5EA}
-.lv-ck-accept{background:#2444B0;color:#FFFFFF}
-.lv-ck-accept:hover{background:#1B3590}
-.lv-ck-btn:focus-visible,.lv-ck-x:focus-visible,.lv-ck-check input:focus-visible,.lv-ck-open:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
+.lv-ck-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.lv-ck-main{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}
+.lv-ck-settings{min-height:44px;padding:0;border:none;background:none;color:#14162B;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lv-ck-settings:hover{color:#2444B0}
+@media (max-width:640px){.lv-ck-main{width:100%;flex-direction:column}.lv-ck-settings{order:2;margin:0 auto}}
+.lv-ck-btn{min-height:52px;padding:8px 28px;border:1.5px solid #14162B;border-radius:12px;background:#FFFFFF;color:#14162B;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.lv-ck-btn:hover{background:#F2F4FF}
+.lv-ck-accept{border-color:#2444B0;background:#2444B0;color:#FFFFFF}
+.lv-ck-accept:hover{border-color:#1B3590;background:#1B3590}
+.lv-ck-btn:focus-visible,.lv-ck-settings:focus-visible,.lv-ck-x:focus-visible,.lv-ck-check input:focus-visible,.lv-ck-open:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
 .lv-ck-open{padding:0;border:none;background:none;font:inherit;font-size:inherit;color:#5F6275;cursor:pointer}
 .lv-ck-open[hidden]{display:none}
 .lv-ck-open:hover{color:#2444B0}
@@ -499,7 +502,7 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
       '<div id="lv-ck-desc">' +
         '<p>Come specificato nella <a href="/privacy-policy#cookies">cookie policy</a> utilizziamo cookie o tecnologie simili per finalità tecniche e, con il tuo consenso, anche per le finalità di <strong>misurazione e marketing</strong>. Inoltre, a fronte del tuo consenso, Meta può utilizzare le medesime tecnologie per <strong>misurare le nostre pubblicità</strong> su Instagram e Facebook.' + PIXEL_NOTE + '</p>' +
         '<p>Puoi liberamente prestare, rifiutare o revocare il tuo consenso, in qualsiasi momento, accedendo al pannello delle preferenze.</p>' +
-        '<p>Usa il pulsante "Accetta" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
+        '<p>Usa il pulsante "Accetta tutti i cookie" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
       '</div>' +
       '<div class="lv-ck-opts" hidden>' +
         '<div class="lv-ck-opt">' +
@@ -514,8 +517,11 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
         '</div>' +
       '</div>' +
       '<div class="lv-ck-actions">' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Scopri di più e personalizza</button>' +
-        '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta</button>' +
+        '<button type="button" class="lv-ck-settings" data-ck="custom" aria-expanded="false">Impostazioni cookie</button>' +
+        '<div class="lv-ck-main">' +
+          '<button type="button" class="lv-ck-btn" data-ck="reject">Consenti solo i cookie tecnici</button>' +
+          '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta tutti i cookie</button>' +
+        '</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
@@ -526,11 +532,11 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
   var toggle = root.querySelector('#lv-ck-marketing');
   var lastFocus = null;
 
-  // "Scopri di più e personalizza" apre le categorie; poi lo stesso pulsante salva la scelta
+  // "Impostazioni cookie" apre le categorie; poi lo stesso pulsante salva la scelta
   function showDetails(on) {
     opts.hidden = !on;
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    customBtn.textContent = on ? 'Salva preferenze' : 'Scopri di più e personalizza';
+    customBtn.textContent = on ? 'Salva preferenze' : 'Impostazioni cookie';
   }
 
   function open(withDetails) {
