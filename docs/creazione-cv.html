@@ -88,21 +88,19 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 .lv-rot-w:first-child{opacity:1}
 @keyframes lv-rot{0%{opacity:0;transform:translateY(.55em);color:#8A9BD8}3.5%{opacity:1;transform:none;color:#2444B0}21.5%{opacity:1;transform:none;color:#2444B0}25%{opacity:0;transform:translateY(-.55em);color:#8A9BD8}100%{opacity:0;transform:translateY(-.55em)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .lv-reveal{opacity:1;transform:none}.js .lv-chat:not(.lv-chat-go)>*{opacity:1}a:hover{transform:none}}
-.lv-ck{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#14162B}
+.lv-ck{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:center;max-height:100%;padding:0 8px;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#14162B}
 .lv-ck[hidden]{display:none}
-.lv-ck-lock,.lv-ck-lock body{overflow:hidden}
-.lv-ck-backdrop{position:absolute;inset:0;background:rgba(20,22,43,.35)}
-.lv-ck-box{position:relative;width:100%;max-width:540px;max-height:100%;overflow-y:auto;box-sizing:border-box;margin:0;padding:24px 20px 20px;background:#FFFFFF;border:1.5px solid #14162B;border-radius:22px;box-shadow:0 18px 48px rgba(20,22,43,.22)}
-@media (min-width:640px){.lv-ck{align-items:center;padding:24px}.lv-ck-box{padding:30px 30px 28px}}
-.lv-ck-box h2{margin:0 44px 12px 0;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.01em;color:#14162B}
-.lv-ck-box p{margin:0;font-size:14.5px;line-height:1.6;color:#3D4054}
+.lv-ck-box{position:relative;width:100%;max-width:1080px;max-height:100vh;max-height:100dvh;overflow-y:auto;box-sizing:border-box;margin:0;padding:18px 18px 16px;background:#FFFFFF;border:1px solid #E2E5F0;border-top:none;border-radius:0 0 12px 12px;box-shadow:0 12px 40px rgba(20,22,43,.25)}
+.lv-ck-box h2{margin:0 48px 14px 0;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;line-height:1.3;color:#14162B}
+.lv-ck-box p{margin:0;max-width:760px;font-size:14.5px;line-height:1.55;color:#14162B}
 .lv-ck-box strong{font-weight:600;color:#14162B}
 .lv-ck-box a{color:#2444B0;font-weight:500;text-underline-offset:3px}
-.lv-ck-x{position:absolute;top:14px;right:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:50%;background:transparent;color:#14162B;cursor:pointer}
+.lv-ck-x{position:absolute;top:8px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1.5px solid #14162B;border-radius:50%;background:#FFFFFF;color:#14162B;cursor:pointer}
 .lv-ck-x:hover{background:#F2F4FF}
 .lv-ck-box:focus{outline:none}
 .lv-ck-preview{display:inline-block;margin:0 44px 12px 0!important;padding:4px 10px;border-radius:999px;background:#FFF4D6;color:#5C4400!important;font-size:12px!important;font-weight:600}
-.lv-ck-opts{display:flex;flex-direction:column;gap:4px;margin:18px 0 20px}
+.lv-ck-opts{display:flex;flex-direction:column;gap:4px;max-width:760px;margin:14px 0 0}
+.lv-ck-opts[hidden]{display:none}
 .lv-ck-check{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15.5px;font-weight:500;line-height:1.3;color:#14162B;cursor:pointer}
 .lv-ck-check input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:24px;height:24px;margin:0;border:2px solid #8C91A8;border-radius:7px;background:#FFFFFF;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
 .lv-ck-check input:checked{border-color:#2444B0;background:#2444B0}
@@ -112,11 +110,12 @@ a,button{transition:transform .2s ease,background-color .2s ease,color .2s ease,
 .lv-ck-always{margin-left:auto;font-size:12.5px;font-weight:600;color:#1C7A43;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.lv-ck-check:not(.lv-ck-check-fixed):hover input:not(:checked){border-color:#2444B0}}
 .lv-ck-box .lv-ck-detail{margin:-2px 0 8px 36px;font-size:13px;line-height:1.55;color:#5F6275}
-.lv-ck-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:340px){.lv-ck-actions{grid-template-columns:1fr}}
-.lv-ck-btn{min-height:52px;padding:6px 10px;border:1.5px solid #14162B;border-radius:12px;background:#FFFFFF;color:#14162B;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
-.lv-ck-btn:hover{background:#F2F4FF}
-.lv-ck-btn[aria-expanded="true"]{background:#F2F4FF}
+.lv-ck-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+@media (max-width:480px){.lv-ck-btn{flex:1 1 100%}}
+.lv-ck-btn{min-height:44px;padding:8px 36px;border:none;border-radius:999px;background:#F1F1F3;color:#14162B;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.lv-ck-btn:hover{background:#E4E5EA}
+.lv-ck-accept{background:#2444B0;color:#FFFFFF}
+.lv-ck-accept:hover{background:#1B3590}
 .lv-ck-btn:focus-visible,.lv-ck-x:focus-visible,.lv-ck-check input:focus-visible,.lv-ck-open:focus-visible{outline:3px solid #2444B0;outline-offset:3px}
 .lv-ck-open{padding:0;border:none;background:none;font:inherit;font-size:inherit;color:#5F6275;cursor:pointer}
 .lv-ck-open[hidden]{display:none}
@@ -134,8 +133,7 @@ a,button,summary,[role="button"]{touch-action:manipulation}
 .lv-sum{position:sticky;top:17.5px}
 .lv-sum-row{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid #E2E5F0;font-size:12.5px}
 .lv-calc-bar{display:none}
-@media (max-width:760px){.lv-sum{position:static;max-width:none!important}.lv-calc-bar{display:flex;position:sticky;bottom:12px;z-index:5;align-items:center;justify-content:space-between;gap:12px;margin-top:4.5px;padding:8px 8px 8px 14.5px;border-radius:11.5px;background:#14162B;color:#FFFFFF;box-shadow:0 8px 22px rgba(20,22,43,.25)}}
-</style>
+@media (max-width:760px){.lv-sum{position:static;max-width:none!important}.lv-calc-bar{display:flex;position:sticky;bottom:12px;z-index:5;align-items:center;justify-content:space-between;gap:12px;margin-top:4.5px;padding:8px 8px 8px 14.5px;border-radius:11.5px;background:#14162B;color:#FFFFFF;box-shadow:0 8px 22px rgba(20,22,43,.25)}}</style>
 </head>
 <body>
 <a class="lv-skip" href="#contenuto">Salta al contenuto</a>
@@ -488,54 +486,51 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
   }
 
   var X_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
-  var POLICY = '<a href="/privacy-policy#cookies">Privacy e Cookie Policy</a>';
-  var PIXEL_TEXT = C.pixel
-    ? 'Con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
-    : 'Con il tuo consenso potremo usare il <strong>Pixel Meta</strong>, che misura i risultati delle nostre pubblicità su Instagram e Facebook. Oggi non è attivo: quando lo attiveremo ti chiederemo di nuovo di scegliere.';
   var PIXEL_NOTE = C.pixel ? '' : ' Oggi non è attivo.';
 
   var root = document.createElement('div');
   root.className = 'lv-ck';
   root.hidden = true;
   root.innerHTML =
-    '<div class="lv-ck-backdrop"></div>' +
-    '<div class="lv-ck-box" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="lv-ck-title" aria-describedby="lv-ck-desc">' +
-      '<button type="button" class="lv-ck-x" data-ck="reject" aria-label="Chiudi: continua solo con i cookie tecnici">' + X_ICON + '</button>' +
+    '<div class="lv-ck-box" tabindex="-1" role="dialog" aria-labelledby="lv-ck-title" aria-describedby="lv-ck-desc">' +
+      '<button type="button" class="lv-ck-x" data-ck="reject" aria-label="Chiudi e continua senza accettare">' + X_ICON + '</button>' +
       (preview ? '<p class="lv-ck-preview">Anteprima: le scelte non vengono salvate</p>' : '') +
-      '<h2 id="lv-ck-title">Le tue preferenze cookie</h2>' +
-      '<p id="lv-ck-desc">Usiamo strumenti tecnici necessari. ' + PIXEL_TEXT +
-        ' Puoi rifiutare o scegliere e cambiare idea quando vuoi dal link «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
-      '<div class="lv-ck-opts">' +
+      '<h2 id="lv-ck-title">Informativa</h2>' +
+      '<div id="lv-ck-desc">' +
+        '<p>Come specificato nella <a href="/privacy-policy#cookies">cookie policy</a> utilizziamo cookie o tecnologie simili per finalità tecniche e, con il tuo consenso, anche per le finalità di <strong>misurazione e marketing</strong>. Inoltre, a fronte del tuo consenso, Meta può utilizzare le medesime tecnologie per <strong>misurare le nostre pubblicità</strong> su Instagram e Facebook.' + PIXEL_NOTE + '</p>' +
+        '<p>Puoi liberamente prestare, rifiutare o revocare il tuo consenso, in qualsiasi momento, accedendo al pannello delle preferenze.</p>' +
+        '<p>Usa il pulsante "Accetta" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
+      '</div>' +
+      '<div class="lv-ck-opts" hidden>' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check lv-ck-check-fixed"><input type="checkbox" checked disabled>' +
             '<span>Strumenti tecnici</span><span class="lv-ck-always">Sempre attivi</span></label>' +
-          '<p class="lv-ck-detail" hidden>Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Non richiedono consenso.</p>' +
+          '<p class="lv-ck-detail">Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Non richiedono consenso.</p>' +
         '</div>' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check" for="lv-ck-marketing"><input type="checkbox" id="lv-ck-marketing">' +
             '<span>Misurazione pubblicitaria Meta</span></label>' +
-          '<p class="lv-ck-detail" hidden>Misura i risultati delle nostre pubblicità su Instagram e Facebook. Fornitore: Meta Platforms Ireland Ltd. Durata: 3 mesi.' + PIXEL_NOTE + '</p>' +
+          '<p class="lv-ck-detail">Misura i risultati delle nostre pubblicità su Instagram e Facebook. Fornitore: Meta Platforms Ireland Ltd. Durata: 3 mesi.' + PIXEL_NOTE + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="lv-ck-actions">' +
-        '<button type="button" class="lv-ck-btn" data-ck="reject">Rifiuta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Personalizza</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="accept">Accetta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Scopri di più e personalizza</button>' +
+        '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
 
   var box = root.querySelector('.lv-ck-box');
-  var details = root.querySelectorAll('.lv-ck-detail');
+  var opts = root.querySelector('.lv-ck-opts');
   var customBtn = root.querySelector('[data-ck="custom"]');
   var toggle = root.querySelector('#lv-ck-marketing');
   var lastFocus = null;
 
-  // "Personalizza" mostra o nasconde la spiegazione di ogni categoria
+  // "Scopri di più e personalizza" apre le categorie; poi lo stesso pulsante salva la scelta
   function showDetails(on) {
-    details.forEach(function (d) { d.hidden = !on; });
+    opts.hidden = !on;
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    customBtn.textContent = on ? 'Salva preferenze' : 'Scopri di più e personalizza';
   }
 
   function open(withDetails) {
@@ -544,14 +539,12 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
     toggle.checked = !!(s && s.marketing);
     showDetails(!!withDetails);
     root.hidden = false;
-    document.documentElement.classList.add('lv-ck-lock');
     box.scrollTop = 0;
-    box.focus();
+    if (withDetails) box.focus(); // al primo accesso il banner non sposta la pagina né il cursore
   }
 
   function close() {
     root.hidden = true;
-    document.documentElement.classList.remove('lv-ck-lock');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -573,21 +566,14 @@ window.LV_COOKIE = {"pixel":"1209422278411037","show":true,"version":"1-pixel"};
     var act = btn.getAttribute('data-ck');
     if (act === 'accept') { toggle.checked = true; decide(true); }
     else if (act === 'reject') { toggle.checked = false; decide(false); }
-    else if (act === 'custom') showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
-    else if (act === 'save') decide(toggle.checked);
+    else if (act === 'custom') {
+      if (customBtn.getAttribute('aria-expanded') === 'true') decide(toggle.checked);
+      else showDetails(true);
+    }
   });
 
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.preventDefault(); decide(false); return; }
-    if (e.key !== 'Tab') return;
-    var items = Array.prototype.filter.call(
-      box.querySelectorAll('button, a[href], input:not([disabled])'),
-      function (el) { return el.offsetParent !== null; }
-    );
-    if (!items.length) return;
-    var first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); decide(false); }
   });
 
   // Link "Preferenze cookie" nel footer

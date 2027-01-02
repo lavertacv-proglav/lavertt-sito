@@ -46,54 +46,51 @@
   }
 
   var X_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
-  var POLICY = '<a href="/privacy-policy#cookies">Privacy e Cookie Policy</a>';
-  var PIXEL_TEXT = C.pixel
-    ? 'Con il tuo consenso, il <strong>Pixel Meta</strong> misura i risultati delle nostre pubblicità su Instagram e Facebook.'
-    : 'Con il tuo consenso potremo usare il <strong>Pixel Meta</strong>, che misura i risultati delle nostre pubblicità su Instagram e Facebook. Oggi non è attivo: quando lo attiveremo ti chiederemo di nuovo di scegliere.';
   var PIXEL_NOTE = C.pixel ? '' : ' Oggi non è attivo.';
 
   var root = document.createElement('div');
   root.className = 'lv-ck';
   root.hidden = true;
   root.innerHTML =
-    '<div class="lv-ck-backdrop"></div>' +
-    '<div class="lv-ck-box" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="lv-ck-title" aria-describedby="lv-ck-desc">' +
-      '<button type="button" class="lv-ck-x" data-ck="reject" aria-label="Chiudi: continua solo con i cookie tecnici">' + X_ICON + '</button>' +
+    '<div class="lv-ck-box" tabindex="-1" role="dialog" aria-labelledby="lv-ck-title" aria-describedby="lv-ck-desc">' +
+      '<button type="button" class="lv-ck-x" data-ck="reject" aria-label="Chiudi e continua senza accettare">' + X_ICON + '</button>' +
       (preview ? '<p class="lv-ck-preview">Anteprima: le scelte non vengono salvate</p>' : '') +
-      '<h2 id="lv-ck-title">Le tue preferenze cookie</h2>' +
-      '<p id="lv-ck-desc">Usiamo strumenti tecnici necessari. ' + PIXEL_TEXT +
-        ' Puoi rifiutare o scegliere e cambiare idea quando vuoi dal link «Preferenze cookie», in fondo a ogni pagina. ' + POLICY + '</p>' +
-      '<div class="lv-ck-opts">' +
+      '<h2 id="lv-ck-title">Informativa</h2>' +
+      '<div id="lv-ck-desc">' +
+        '<p>Come specificato nella <a href="/privacy-policy#cookies">cookie policy</a> utilizziamo cookie o tecnologie simili per finalità tecniche e, con il tuo consenso, anche per le finalità di <strong>misurazione e marketing</strong>. Inoltre, a fronte del tuo consenso, Meta può utilizzare le medesime tecnologie per <strong>misurare le nostre pubblicità</strong> su Instagram e Facebook.' + PIXEL_NOTE + '</p>' +
+        '<p>Puoi liberamente prestare, rifiutare o revocare il tuo consenso, in qualsiasi momento, accedendo al pannello delle preferenze.</p>' +
+        '<p>Usa il pulsante "Accetta" per acconsentire. Chiudi questa informativa per continuare senza accettare.</p>' +
+      '</div>' +
+      '<div class="lv-ck-opts" hidden>' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check lv-ck-check-fixed"><input type="checkbox" checked disabled>' +
             '<span>Strumenti tecnici</span><span class="lv-ck-always">Sempre attivi</span></label>' +
-          '<p class="lv-ck-detail" hidden>Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Non richiedono consenso.</p>' +
+          '<p class="lv-ck-detail">Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Non richiedono consenso.</p>' +
         '</div>' +
         '<div class="lv-ck-opt">' +
           '<label class="lv-ck-check" for="lv-ck-marketing"><input type="checkbox" id="lv-ck-marketing">' +
             '<span>Misurazione pubblicitaria Meta</span></label>' +
-          '<p class="lv-ck-detail" hidden>Misura i risultati delle nostre pubblicità su Instagram e Facebook. Fornitore: Meta Platforms Ireland Ltd. Durata: 3 mesi.' + PIXEL_NOTE + '</p>' +
+          '<p class="lv-ck-detail">Misura i risultati delle nostre pubblicità su Instagram e Facebook. Fornitore: Meta Platforms Ireland Ltd. Durata: 3 mesi.' + PIXEL_NOTE + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="lv-ck-actions">' +
-        '<button type="button" class="lv-ck-btn" data-ck="reject">Rifiuta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Personalizza</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="accept">Accetta tutti</button>' +
-        '<button type="button" class="lv-ck-btn" data-ck="save">Salva preferenze</button>' +
+        '<button type="button" class="lv-ck-btn" data-ck="custom" aria-expanded="false">Scopri di più e personalizza</button>' +
+        '<button type="button" class="lv-ck-btn lv-ck-accept" data-ck="accept">Accetta</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
 
   var box = root.querySelector('.lv-ck-box');
-  var details = root.querySelectorAll('.lv-ck-detail');
+  var opts = root.querySelector('.lv-ck-opts');
   var customBtn = root.querySelector('[data-ck="custom"]');
   var toggle = root.querySelector('#lv-ck-marketing');
   var lastFocus = null;
 
-  // "Personalizza" mostra o nasconde la spiegazione di ogni categoria
+  // "Scopri di più e personalizza" apre le categorie; poi lo stesso pulsante salva la scelta
   function showDetails(on) {
-    details.forEach(function (d) { d.hidden = !on; });
+    opts.hidden = !on;
     customBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    customBtn.textContent = on ? 'Salva preferenze' : 'Scopri di più e personalizza';
   }
 
   function open(withDetails) {
@@ -102,14 +99,12 @@
     toggle.checked = !!(s && s.marketing);
     showDetails(!!withDetails);
     root.hidden = false;
-    document.documentElement.classList.add('lv-ck-lock');
     box.scrollTop = 0;
-    box.focus();
+    if (withDetails) box.focus(); // al primo accesso il banner non sposta la pagina né il cursore
   }
 
   function close() {
     root.hidden = true;
-    document.documentElement.classList.remove('lv-ck-lock');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -131,21 +126,14 @@
     var act = btn.getAttribute('data-ck');
     if (act === 'accept') { toggle.checked = true; decide(true); }
     else if (act === 'reject') { toggle.checked = false; decide(false); }
-    else if (act === 'custom') showDetails(customBtn.getAttribute('aria-expanded') !== 'true');
-    else if (act === 'save') decide(toggle.checked);
+    else if (act === 'custom') {
+      if (customBtn.getAttribute('aria-expanded') === 'true') decide(toggle.checked);
+      else showDetails(true);
+    }
   });
 
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { e.preventDefault(); decide(false); return; }
-    if (e.key !== 'Tab') return;
-    var items = Array.prototype.filter.call(
-      box.querySelectorAll('button, a[href], input:not([disabled])'),
-      function (el) { return el.offsetParent !== null; }
-    );
-    if (!items.length) return;
-    var first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); decide(false); }
   });
 
   // Link "Preferenze cookie" nel footer
